@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management System</title>
+</head>
+<body>
+
+    <h1>Student Management System</h1>
+
+    <a href="{% url 'student_create' %}">
+        Add New Student
+    </a>
+
+    <hr>
+
+    <h2>All Students</h2>
+
+    {% for student in students %}
+
+        <h3>{{ student.name }}</h3>
+
+        <p>Age: {{ student.age }}</p>
+        <p>Course: {{ student.course }}</p>
+        <p>Email: {{ student.email }}</p>
+
+        <a href="{% url 'student_update' student.pk %}">
+            Edit
+        </a>
+
+        <a href="{% url 'student_delete' student.pk %}">
+            Delete
+        </a>
+
+        <hr>
+
+    {% empty %}
+
+        <p>No students found.</p>
+
+    {% endfor %}
+
+</body>
+</html>
