@@ -1,44 +1,83 @@
+{% extends 'customers/base.html' %}
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Student Management System</title>
-</head>
-<body>
+{% block title %}Student List{% endblock %}
 
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
     <h1>Student Management System</h1>
 
-    <a href="{% url 'student_create' %}">
+    <a href="{% url 'student_create' %}" class="btn btn-primary">
         Add New Student
     </a>
+</div>
 
-    <hr>
+<form method="GET" class="d-flex gap-2 mb-4">
+    <input
+        type="text"
+        name="search"
+        class="form-control"
+        placeholder="Search by name or course"
+        value="{{ query }}"
+    >
 
-    <h2>All Students</h2>
+    <button type="submit" class="btn btn-dark">
+        Search
+    </button>
 
-    {% for student in students %}
+    <a href="{% url 'student_list' %}" class="btn btn-outline-secondary">
+        Clear
+    </a>
+</form>
 
-        <h3>{{ student.name }}</h3>
+<div class="card shadow-sm">
+    <div class="card-header">
+        <h2 class="h5 mb-0">All Students</h2>
+    </div>
 
-        <p>Age: {{ student.age }}</p>
-        <p>Course: {{ student.course }}</p>
-        <p>Email: {{ student.email }}</p>
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Course</th>
+                    <th>Email</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
 
-        <a href="{% url 'student_update' student.pk %}">
-            Edit
-        </a>
+            <tbody>
+                {% for student in students %}
+                <tr>
+                    <td>{{ student.pk }}</td>
+                    <td>{{ student.name }}</td>
+                    <td>{{ student.age }}</td>
+                    <td>{{ student.course }}</td>
+                    <td>{{ student.email }}</td>
+                    <td>
+                        <a href="{% url 'student_detail' student.pk %}"
+                           class="btn btn-info btn-sm">View</a>
 
-        <a href="{% url 'student_delete' student.pk %}">
-            Delete
-        </a>
+                        <a href="{% url 'student_update' student.pk %}"
+                           class="btn btn-warning btn-sm">Edit</a>
 
-        <hr>
+                        <a href="{% url 'student_delete' student.pk %}"
+                           class="btn btn-danger btn-sm">Delete</a>
+                    </td>
+                </tr>
 
-    {% empty %}
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center">
+                        No students found.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
 
-        <p>No students found.</p>
-
-    {% endfor %}
-
-</body>
-</html>
+{% endblock %}

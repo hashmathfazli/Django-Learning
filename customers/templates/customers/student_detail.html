@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Details</title>
+</head>
+<body>
+    <h1>Student Details</h1>
+
+    <h2>{{ student.name }}</h2>
+
+    <p>Student ID: {{ student.pk }}</p>
+    <p>Age: {{ student.age }}</p>
+    <p>Course: {{ student.course }}</p>
+    <p>Email: {{ student.email }}</p>
+
+    <a href="{% url 'student_update' student.pk %}">Edit Student</a>
+
+    <br><br>
+
+    <a href="{% url 'student_list' %}">Back to Students</a>
+</body>
+</html>

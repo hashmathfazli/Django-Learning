@@ -2,16 +2,33 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import Student
 from .forms import StudentForm
+from django.db.models import Q
 
 
 # READ: Display all students
+# def student_list(request):
+#     students = Student.objects.all()
+
+#     return render(request, 'customers/student_list.html', {
+#         'students': students
+#     })
+
+# READ: Display all students with search functionality
 def student_list(request):
+    query = request.GET.get('search', '')
+
     students = Student.objects.all()
 
-    return render(request, 'customers/student_list.html', {
-        'students': students
-    })
+    if query:
+        students = students.filter(
+            Q(name__icontains=query) |
+            Q(course__icontains=query)
+        )
 
+    return render(request, 'customers/student_list.html', {
+        'students': students,
+        'query': query
+    })
 
 # CREATE: Add a new student
 def student_create(request):
@@ -84,3 +101,11 @@ def home(request):
     }
 
     return render(request, 'customers/home.html', context)
+
+# DETAIL: Display one student's information
+def student_detail(request, pk):
+    student = get_object_or_404(Student, pk=pk)
+
+    return render(request, 'customers/student_detail.html', {
+        'student': student
+    })
