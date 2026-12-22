@@ -1,0 +1,52 @@
+/* Main website background */
+body {
+    background-color: #f4f6f9;
+    font-family: Arial, sans-serif;
+}
+
+/* Main page heading */
+h1 {
+    font-weight: bold;
+    color: #212529;
+}
+
+/* Navigation bar */
+.navbar {
+    padding: 15px 0;
+}
+
+/* Student table */
+.table {
+    background-color: white;
+}
+
+/* Table headings */
+.table thead th {
+    padding: 15px;
+}
+
+/* Table rows */
+.table tbody td {
+    padding: 12px;
+}
+
+/* Buttons */
+.btn {
+    border-radius: 6px;
+}
+
+/* Student form and detail cards */
+.card {
+    border: none;
+    border-radius: 10px;
+}
+
+/* Card header */
+.card-header {
+    padding: 15px;
+}
+
+/* Search box */
+.form-control {
+    border-radius: 6px;
+}

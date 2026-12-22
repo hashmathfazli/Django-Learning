@@ -3,6 +3,9 @@ from django.shortcuts import render, redirect, get_object_or_404
 from .models import Student
 from .forms import StudentForm
 from django.db.models import Q
+from django.contrib.auth import login, logout
+from django.contrib.auth.forms import AuthenticationForm, UserCreationForm
+from django.contrib.auth.decorators import login_required
 
 
 # READ: Display all students
@@ -14,6 +17,7 @@ from django.db.models import Q
 #     })
 
 # READ: Display all students with search functionality
+@login_required
 def student_list(request):
     query = request.GET.get('search', '')
 
@@ -31,6 +35,7 @@ def student_list(request):
     })
 
 # CREATE: Add a new student
+@login_required
 def student_create(request):
 
     if request.method == 'POST':
@@ -49,6 +54,7 @@ def student_create(request):
 
 
 # UPDATE: Edit an existing student
+@login_required
 def student_update(request, pk):
 
     student = get_object_or_404(Student, pk=pk)
@@ -69,6 +75,7 @@ def student_update(request, pk):
 
 
 # DELETE: Remove a student
+@login_required
 def student_delete(request, pk):
 
     student = get_object_or_404(Student, pk=pk)
@@ -80,32 +87,52 @@ def student_delete(request, pk):
     return render(request, 'customers/student_confirm_delete.html', {
         'student': student
     })
-
-# HOME: Display the homepage
-def home(request):
-
-    name = "Hashmath"
-    age = 21
-    course = "Artificial Intelligence"
-
-    is_student = True
-
-    skills = ["Python", "Django", "Machine Learning"]
-
-    context = {
-        'name': name,
-        'age': age,
-        'course': course,
-        'is_student': is_student,
-        'skills': skills
-    }
-
-    return render(request, 'customers/home.html', context)
+ 
 
 # DETAIL: Display one student's information
+@login_required
 def student_detail(request, pk):
     student = get_object_or_404(Student, pk=pk)
 
     return render(request, 'customers/student_detail.html', {
         'student': student
     })
+
+
+def register_view(request):
+    if request.method == 'POST':
+        form = UserCreationForm(request.POST)
+
+        if form.is_valid():
+            user = form.save()
+            login(request, user)
+            return redirect('student_list')
+    else:
+        form = UserCreationForm()
+
+    return render(request, 'customers/register.html', {
+        'form': form
+    })
+
+
+def login_view(request):
+    if request.method == 'POST':
+        form = AuthenticationForm(request, data=request.POST)
+
+        if form.is_valid():
+            login(request, form.get_user())
+            return redirect('student_list')
+    else:
+        form = AuthenticationForm()
+
+    return render(request, 'customers/login.html', {
+        'form': form
+    })
+
+
+def logout_view(request):
+    if request.method == 'POST':
+        logout(request)
+        return redirect('login')
+
+    return redirect('student_list')

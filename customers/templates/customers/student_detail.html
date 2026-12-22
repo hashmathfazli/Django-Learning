@@ -1,22 +1,45 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Student Details</title>
-</head>
-<body>
-    <h1>Student Details</h1>
+{% extends 'customers/base.html' %}
 
-    <h2>{{ student.name }}</h2>
+{% block title %}Student Details{% endblock %}
 
-    <p>Student ID: {{ student.pk }}</p>
-    <p>Age: {{ student.age }}</p>
-    <p>Course: {{ student.course }}</p>
-    <p>Email: {{ student.email }}</p>
+{% block content %}
 
-    <a href="{% url 'student_update' student.pk %}">Edit Student</a>
+<div class="card shadow-sm mx-auto" style="max-width: 600px;">
+    <div class="card-header bg-dark text-white">
+        <h1 class="h4 mb-0">Student Details</h1>
+    </div>
 
-    <br><br>
+    <div class="card-body">
+        <h2 class="card-title">{{ student.name }}</h2>
 
-    <a href="{% url 'student_list' %}">Back to Students</a>
-</body>
-</html>
+        <ul class="list-group list-group-flush mb-3">
+            <li class="list-group-item">
+                <strong>Student ID:</strong> {{ student.pk }}
+            </li>
+
+            <li class="list-group-item">
+                <strong>Age:</strong> {{ student.age }}
+            </li>
+
+            <li class="list-group-item">
+                <strong>Course:</strong> {{ student.course }}
+            </li>
+
+            <li class="list-group-item">
+                <strong>Email:</strong> {{ student.email }}
+            </li>
+        </ul>
+
+        <a href="{% url 'student_update' student.pk %}"
+           class="btn btn-warning">
+            Edit Student
+        </a>
+
+        <a href="{% url 'student_list' %}"
+           class="btn btn-outline-secondary">
+            Back to Students
+        </a>
+    </div>
+</div>
+
+{% endblock %}
