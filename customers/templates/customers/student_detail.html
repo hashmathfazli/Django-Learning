@@ -1,45 +1,9 @@
 {% extends 'customers/base.html' %}
-
-{% block title %}Student Details{% endblock %}
-
+{% block title %}{{ student.name }} · Campus{% endblock %}
 {% block content %}
-
-<div class="card shadow-sm mx-auto" style="max-width: 600px;">
-    <div class="card-header bg-dark text-white">
-        <h1 class="h4 mb-0">Student Details</h1>
-    </div>
-
-    <div class="card-body">
-        <h2 class="card-title">{{ student.name }}</h2>
-
-        <ul class="list-group list-group-flush mb-3">
-            <li class="list-group-item">
-                <strong>Student ID:</strong> {{ student.pk }}
-            </li>
-
-            <li class="list-group-item">
-                <strong>Age:</strong> {{ student.age }}
-            </li>
-
-            <li class="list-group-item">
-                <strong>Course:</strong> {{ student.course }}
-            </li>
-
-            <li class="list-group-item">
-                <strong>Email:</strong> {{ student.email }}
-            </li>
-        </ul>
-
-        <a href="{% url 'student_update' student.pk %}"
-           class="btn btn-warning">
-            Edit Student
-        </a>
-
-        <a href="{% url 'student_list' %}"
-           class="btn btn-outline-secondary">
-            Back to Students
-        </a>
-    </div>
-</div>
-
+<div class="form-layout"><a class="back-link" href="{% url 'student_list' %}">← Back to directory</a>
+<section class="panel profile-panel"><div class="profile-top"><div class="profile-avatar">{{ student.name|first|upper }}</div><div><p class="eyebrow">STUDENT PROFILE · ID {{ student.pk|stringformat:'04d' }}</p><h1>{{ student.name }}</h1><p>{{ student.course }}</p></div></div>
+<div class="profile-details"><div><span>Age</span><strong>{{ student.age }} years</strong></div><div><span>Course</span><strong>{{ student.course }}</strong></div><div><span>Email address</span><strong><a class="email-link" href="mailto:{{ student.email }}">{{ student.email }}</a></strong></div></div>
+<div class="form-actions">{% if role == 'Admin' or role == 'Lecturer' %}<a class="button button-primary" href="{% url 'student_update' student.pk %}">Edit student</a>{% endif %}{% if role == 'Admin' %}<a class="button button-danger-outline" href="{% url 'student_delete' student.pk %}">Delete record</a>{% endif %}</div>
+</section></div>
 {% endblock %}
